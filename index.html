@@ -151,11 +151,11 @@
 
         .controls {
             position: fixed;
-            top: 20px;
+            bottom: 80px;
             right: 20px;
             z-index: 1000;
             display: flex;
-            gap: 10px;
+            gap: 15px;
             flex-direction: column;
             align-items: flex-end;
         }
@@ -165,14 +165,15 @@
             backdrop-filter: blur(10px);
             border: 2px solid rgba(255, 255, 255, 0.3);
             border-radius: 50px;
-            padding: 12px 20px;
+            padding: 14px 24px;
             color: white;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 16px;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            font-weight: 500;
         }
 
         .control-btn:hover {
@@ -199,11 +200,12 @@
             border: 2px solid rgba(255, 255, 255, 0.3);
             border-radius: 50px;
             padding: 8px;
+            flex-direction: row;
         }
 
         .theme-btn {
-            width: 35px;
-            height: 35px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             border: 2px solid white;
             cursor: pointer;
@@ -597,9 +599,22 @@
                 margin: 20px 10px;
             }
             .controls { 
-                top: 10px; 
+                bottom: 70px;
                 right: 10px;
-                scale: 0.85;
+                scale: 1;
+                gap: 12px;
+            }
+            .control-btn {
+                padding: 12px 20px;
+                font-size: 15px;
+            }
+            .theme-selector {
+                gap: 8px;
+                padding: 8px;
+            }
+            .theme-btn {
+                width: 36px;
+                height: 36px;
             }
             .footer { 
                 font-size: 0.85em; 
@@ -623,6 +638,7 @@
             .quiz-card {
                 padding: 12px;
                 margin-top: 15px;
+                margin-bottom: 100px;
             }
             .quiz-icon {
                 font-size: 2em;
@@ -1107,6 +1123,28 @@
         setTimeout(() => {
             createFirework(window.innerWidth / 2, window.innerHeight / 3);
         }, 500);
+
+        // Auto-start music after user interaction
+        setTimeout(() => {
+            const startMusic = () => {
+                if (!musicPlaying && !document.getElementById('namePromptOverlay').classList.contains('hidden')) {
+                    // Wait for name prompt to close, then auto-play
+                    const observer = new MutationObserver(() => {
+                        if (document.getElementById('namePromptOverlay').classList.contains('hidden')) {
+                            setTimeout(() => {
+                                toggleMusic();
+                            }, 500);
+                            observer.disconnect();
+                        }
+                    });
+                    observer.observe(document.getElementById('namePromptOverlay'), {
+                        attributes: true,
+                        attributeFilter: ['class']
+                    });
+                }
+            };
+            startMusic();
+        }, 1000);
     </script>
 </body>
 </html>
