@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.5s ease;
+        }
+
+        body.theme-purple {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body.theme-gold {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        body.theme-ocean {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        body.theme-sunset {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        body.theme-emerald {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .name-prompt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        .name-prompt-overlay.hidden {
+            display: none;
+        }
+
+        .name-prompt {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            width: 90%;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .name-prompt h2 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .name-prompt-label {
+            color: #ffd700;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            border-color: #ffd700;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .name-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .name-prompt-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .name-prompt-btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .name-prompt-btn.ok {
+            background: #ffd700;
+            color: #764ba2;
+        }
+
+        .name-prompt-btn.ok:hover {
+            background: #ffed4e;
+            transform: scale(1.05);
+        }
+
+        .name-prompt-btn.cancel {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .name-prompt-btn.cancel:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 12px 20px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        #youtubePlayer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 8px;
+        }
+
+        .theme-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+        }
+
+        .theme-btn.active {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            border-width: 3px;
+        }
+
+        .theme-purple-btn { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .theme-gold-btn { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .theme-ocean-btn { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .theme-sunset-btn { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .theme-emerald-btn { background: linear-gradient(135deg, #30cfd0, #330867); }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 800px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 4em;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite alternate;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        h1:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.3); }
+            to { text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.5); }
+        }
+
+        .year {
+            font-size: 6em;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            margin: 20px 0;
+            animation: scaleIn 1s ease-out;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .year:hover {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #fff;
+            line-height: 1.8;
+            margin: 30px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: slideUp 1.5s ease-out 0.5s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .name {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .interactive-zone {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .wish-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .wish-card-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .wish-card-text {
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .popup-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            max-width: 500px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .popup-message.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .popup-message h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+
+        .popup-message p {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .close-popup {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .close-popup:hover {
+            background: #667eea;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            z-index: 100;
+        }
+
+        .footer span {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .quiz-text {
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .quiz-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            backdrop-filter: blur(10px);
+        }
+
+        .quiz-overlay.show {
+            display: flex;
+        }
+
+        .quiz-container {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .quiz-question {
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        .quiz-option.correct {
+            background: rgba(0, 255, 0, 0.3);
+            border-color: #00ff00;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: #ff0000;
+        }
+
+        .quiz-result {
+            color: #ffd700;
+            font-size: 1.8em;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .quiz-next-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #ffd700;
+            color: #764ba2;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-next-btn:hover {
+            background: #ffed4e;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .year { font-size: 4em; }
+            .message { font-size: 1.2em; padding: 20px; }
+            .controls { 
+                top: 10px; 
+                right: 10px;
+                scale: 0.9;
+            }
+            .footer { 
+                font-size: 0.9em; 
+                bottom: 10px;
+                padding: 8px 15px;
+            }
+            .interactive-zone {
+                gap: 15px;
+            }
+            .wish-card {
+                min-width: 120px;
+                padding: 15px;
+            }
+            .wish-card-icon {
+                font-size: 2.5em;
+            }
+            .quiz-card {
+                padding: 15px;
+                margin-top: 15px;
+            }
+            .quiz-icon {
+                font-size: 2.5em;
+            }
+            .quiz-container {
+                padding: 25px;
+                width: 95%;
+            }
+            .quiz-question {
+                font-size: 1.2em;
+                margin-bottom: 20px;
+            }
+            .quiz-option {
+                padding: 12px;
+                font-size: 1em;
+            }
+            .name-prompt {
+                padding: 30px 20px;
+                width: 90%;
+            }
+            .name-prompt h2 {
+                font-size: 1.5em;
+            }
+            .name-input {
+                padding: 12px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body class="theme-gold">
+    <div class="name-prompt-overlay" id="namePromptOverlay">
+        <div class="name-prompt">
+            <h2>Welcome! 🎉</h2>
+            <div class="name-prompt-label">Enter your name 💕</div>
+            <input type="text" class="name-input" id="nameInput" placeholder="Type your name here..." autofocus>
+            <div class="name-prompt-buttons">
+                <button class="name-prompt-btn ok" onclick="submitName()">OK</button>
+                <button class="name-prompt-btn cancel" onclick="skipName()">Skip</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="musicBtn">
+            <span id="musicIcon">🔇</span>
+            <span id="musicText">Play Music</span>
+        </button>
+        <div class="theme-selector">
+            <div class="theme-btn theme-purple-btn active" data-theme="purple" title="Purple Dream"></div>
+            <div class="theme-btn theme-gold-btn" data-theme="gold" title="Pink Gold"></div>
+            <div class="theme-btn theme-ocean-btn" data-theme="ocean" title="Ocean Breeze"></div>
+            <div class="theme-btn theme-sunset-btn" data-theme="sunset" title="Sunset Glow"></div>
+            <div class="theme-btn theme-emerald-btn" data-theme="emerald" title="Emerald Night"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 onclick="burstFireworks()">Happy New Year</h1>
+        <div class="year" onclick="createConfettiBurst()">2026</div>
+        <div class="message">
+            <span class="greeting">Dear <span class="name">[Your Name]</span>,</span><br><br>
+            As we step into a brand new year, I wanted to wish you in a way that's as special as you are. May 2026 bring you endless joy, countless beautiful moments, and all the happiness your heart can hold.<br><br>
+            Here's to new beginnings, wonderful adventures, and dreams coming true.<br><br>
+            Wishing you the most amazing year ahead! ✨
+        </div>
+
+        <div class="interactive-zone">
+            <div class="wish-card" onclick="showWish('happiness')">
+                <div class="wish-card-icon">😊</div>
+                <div class="wish-card-text">Happiness</div>
+            </div>
+            <div class="wish-card" onclick="showWish('success')">
+                <div class="wish-card-icon">🌟</div>
+                <div class="wish-card-text">Success</div>
+            </div>
+            <div class="wish-card" onclick="showWish('love')">
+                <div class="wish-card-icon">💝</div>
+                <div class="wish-card-text">Love</div>
+            </div>
+            <div class="wish-card" onclick="showWish('adventure')">
+                <div class="wish-card-icon">🎯</div>
+                <div class="wish-card-text">Adventure</div>
+            </div>
+        </div>
+
+        <div class="quiz-card" onclick="startQuiz()">
+            <div class="quiz-icon">🎮</div>
+            <div class="quiz-text">Play Quiz Game!</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Made with love from <span>Abhay</span> 💕
+    </div>
+
+    <div class="popup-message" id="popupMessage">
+        <h2 id="popupTitle"></h2>
+        <p id="popupText"></p>
+        <button class="close-popup" onclick="closePopup()">Close</button>
+    </div>
+
+    <div class="quiz-overlay" id="quizOverlay">
+        <div class="quiz-container">
+            <h2 style="color: #ffd700; margin-bottom: 20px;">💕 Love Quiz 💕</h2>
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-result" id="quizResult"></div>
+            <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+            <button class="quiz-next-btn" onclick="closeQuiz()" style="display: none;" id="quizCloseBtn">Close</button>
+        </div>
+    </div>
+
+    <script>
+        let musicPlaying = false;
+        let audioContext;
+        let oscillator;
+        let gainNode;
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+
+        const quizQuestions = [
+            {
+                question: "What makes a perfect New Year celebration?",
+                options: ["Being with someone special", "Fancy party", "Staying home alone", "Just another day"],
+                correct: 0,
+                response: "Absolutely! Special moments are best when shared with special people! 💕"
+            },
+            {
+                question: "What's the best New Year resolution?",
+                options: ["Gym membership", "Making someone smile every day", "Buying new phone", "No resolutions"],
+                correct: 1,
+                response: "Perfect! Spreading happiness is the best goal! Your heart is beautiful! 😊"
+            },
+            {
+                question: "What would make 2026 amazing?",
+                options: ["More money", "New adventures and memories", "Same routine", "Nothing special"],
+                correct: 1,
+                response: "Yes! Life is about experiences and beautiful memories! Here's to amazing adventures! 🌟"
+            },
+            {
+                question: "How do you celebrate success?",
+                options: ["Keep it to myself", "Share joy with loved ones", "Don't celebrate", "Post on social media"],
+                correct: 1,
+                response: "Beautiful! True happiness multiplies when shared with people who care! 💝"
+            },
+            {
+                question: "What's most important in life?",
+                options: ["Money and status", "Genuine connections and love", "Being popular", "Material things"],
+                correct: 1,
+                response: "Exactly! You understand what truly matters. That's what makes you special! ✨"
+            }
+        ];
+
+        const wishes = {
+            happiness: {
+                title: "Happiness 😊",
+                text: "May your days be filled with laughter, your heart with joy, and your life with beautiful moments that make you smile every single day!"
+            },
+            success: {
+                title: "Success 🌟",
+                text: "May you achieve everything you set your heart on, overcome every challenge with grace, and reach heights you've only dreamed of!"
+            },
+            love: {
+                title: "Love 💝",
+                text: "May you be surrounded by love in all its forms - the love of friends, family, and all the wonderful connections that make life beautiful!"
+            },
+            adventure: {
+                title: "Adventure 🎯",
+                text: "May 2026 bring you exciting new experiences, incredible journeys, and the courage to chase every dream that sets your soul on fire!"
+            }
+        };
+
+        function createStars() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 2 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '♥';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                document.body.appendChild(heart);
+            }
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffd700'];
+            const particles = 30;
+            
+            for (let i = 0; i < particles; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / particles;
+                const velocity = 50 + Math.random() * 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                firework.style.setProperty('--tx', tx + 'px');
+                firework.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(firework);
+                
+                setTimeout(() => firework.remove(), 1000);
+            }
+        }
+
+        function randomFireworks() {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight * 0.6;
+            createFirework(x, y);
+        }
+
+        function burstFireworks() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.6;
+                    createFirework(x, y);
+                }, i * 200);
+            }
+        }
+
+        function createConfettiBurst() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffd700', '#ff69b4'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = '50%';
+                confetti.style.top = '30%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function toggleMusic() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            if (!musicPlaying) {
+                playMusic();
+                document.getElementById('musicIcon').textContent = '🔊';
+                document.getElementById('musicText').textContent = 'Pause Music';
+                musicPlaying = true;
+            } else {
+                stopMusic();
+                document.getElementById('musicIcon').textContent = '🔇';
+                document.getElementById('musicText').textContent = 'Play Music';
+                musicPlaying = false;
+            }
+        }
+
+        function playMusic() {
+            const melody = [
+                {freq: 523.25, duration: 0.5},
+                {freq: 587.33, duration: 0.5},
+                {freq: 659.25, duration: 0.5},
+                {freq: 698.46, duration: 0.5},
+                {freq: 783.99, duration: 0.7},
+                {freq: 659.25, duration: 0.3},
+                {freq: 698.46, duration: 0.5},
+                {freq: 659.25, duration: 0.5},
+                {freq: 587.33, duration: 0.5},
+                {freq: 523.25, duration: 0.7}
+            ];
+            let noteIndex = 0;
+            let intervalId;
+
+            function playNote() {
+                if (!musicPlaying) {
+                    clearInterval(intervalId);
+                    return;
+                }
+
+                if (oscillator) {
+                    oscillator.stop();
+                }
+
+                const note = melody[noteIndex % melody.length];
+                oscillator = audioContext.createOscillator();
+                gainNode = audioContext.createGain();
+                
+                const filter = audioContext.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 3000;
+                
+                oscillator.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + note.duration);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + note.duration);
+                
+                noteIndex++;
+            }
+
+            playNote();
+            intervalId = setInterval(() => {
+                playNote();
+            }, 500);
+        }
+
+        function stopMusic() {
+            musicPlaying = false;
+            if (oscillator) {
+                oscillator.stop();
+            }
+        }
+
+        function showWish(type) {
+            const popup = document.getElementById('popupMessage');
+            document.getElementById('popupTitle').textContent = wishes[type].title;
+            document.getElementById('popupText').textContent = wishes[type].text;
+            popup.classList.add('show');
+            createConfettiBurst();
+        }
+
+        function closePopup() {
+            document.getElementById('popupMessage').classList.remove('show');
+        }
+
+        function startQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            document.getElementById('quizOverlay').classList.add('show');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = quizQuestions[currentQuizQuestion];
+            document.getElementById('quizQuestion').textContent = question.question;
+            document.getElementById('quizResult').textContent = '';
+            document.getElementById('quizNextBtn').style.display = 'none';
+            document.getElementById('quizCloseBtn').style.display = 'none';
+            
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = quizQuestions[currentQuizQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach((option, index) => {
+                option.onclick = null;
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex) {
+                    option.classList.add('wrong');
+                }
+            });
+
+            if (selectedIndex === question.correct) {
+                quizScore++;
+                createConfettiBurst();
+            }
+
+            document.getElementById('quizResult').textContent = question.response;
+            
+            if (currentQuizQuestion < quizQuestions.length - 1) {
+                document.getElementById('quizNextBtn').style.display = 'inline-block';
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function nextQuestion() {
+            currentQuizQuestion++;
+            showQuestion();
+        }
+
+        function showFinalScore() {
+            setTimeout(() => {
+                const percentage = (quizScore / quizQuestions.length) * 100;
+                let message = '';
+                
+                if (percentage === 100) {
+                    message = `Perfect score! ${quizScore}/${quizQuestions.length}! You're absolutely amazing! 🌟💕`;
+                } else if (percentage >= 80) {
+                    message = `Wonderful! ${quizScore}/${quizQuestions.length}! You have a beautiful heart! 💖`;
+                } else if (percentage >= 60) {
+                    message = `Great job! ${quizScore}/${quizQuestions.length}! You're special! 😊`;
+                } else {
+                    message = `You scored ${quizScore}/${quizQuestions.length}! Every answer shows you're unique! 💝`;
+                }
+                
+                document.getElementById('quizResult').textContent = message;
+                document.getElementById('quizCloseBtn').style.display = 'inline-block';
+                createConfettiBurst();
+            }, 1000);
+        }
+
+        function closeQuiz() {
+            document.getElementById('quizOverlay').classList.remove('show');
+        }
+
+        document.getElementById('musicBtn').addEventListener('click', toggleMusic);
+
+        function submitName() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name) {
+                document.querySelector('.greeting').innerHTML = `Dear <span class="name">${name}</span>,`;
+                document.getElementById('namePromptOverlay').classList.add('hidden');
+                createConfettiBurst();
+            } else {
+                alert('Please enter a name! 💕');
+            }
+        }
+
+        function skipName() {
+            document.querySelector('.greeting').innerHTML = 'Dear,';
+            document.getElementById('namePromptOverlay').classList.add('hidden');
+        }
+
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitName();
+            }
+        });
+
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const theme = this.dataset.theme;
+                document.body.className = 'theme-' + theme;
+                
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                createConfettiBurst();
+            });
+        });
+
+        document.querySelector('.theme-gold-btn').classList.add('active');
+        document.querySelector('.theme-purple-btn').classList.remove('active');
+
+        createStars();
+        createHearts();
+        
+        setInterval(randomFireworks, 2000);
+        
+        setTimeout(() => {
+            createFirework(window.innerWidth / 2, window.innerHeight / 3);
+        }, 500);
+    </script>
+</body>
+</html>
